@@ -4,12 +4,14 @@ interface InputFieldProps {
   name: string;
   type?: string;
   label: string;
+  required?: boolean;
 }
 
 export default function InputField({
   name,
   type = "text",
   label,
+  required,
 }: InputFieldProps) {
   // eslint-disable-next-line @typescript-eslint/no-unused-vars
   const [field, meta] = useField(name);
@@ -34,7 +36,7 @@ export default function InputField({
           peer-placeholder-shown:scale-100 peer-placeholder-shown:translate-y-0 
           peer-focus:scale-75 peer-focus:-translate-y-6 peer-focus:text-green-600"
       >
-        {label}
+        {label} {required && <span className="text-red-500">*</span>}
       </label>
       <ErrorMessage
         name={name}
