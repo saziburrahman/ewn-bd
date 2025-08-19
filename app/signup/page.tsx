@@ -3,7 +3,7 @@ import Link from "next/link";
 
 export default function SignUpPage() {
   return (
-    <section className="flex flex-col items-center justify-center min-h-screen bg-gray-100">
+    <section className="flex flex-col items-center justify-center px-4 py-12 bg-gray-100 min-h-[calc(100vh-8rem)]">
       <h1 className="text-2xl font-semibold mb-8">Choose Account Type</h1>
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">

@@ -67,7 +67,7 @@ export default function IndividualSignUpPage() {
   };
 
   return (
-    <div className="flex justify-center items-center min-h-screen bg-gray-50 p-4">
+    <div className="flex flex-col items-center justify-center p-4 bg-gray-100 min-h-[calc(100vh-8rem)]">
       <div className="w-full max-w-2xl bg-white rounded-xl shadow-md p-8">
         <h2 className="text-2xl font-semibold text-center mb-2">
           Let&apos;s Get Started With
