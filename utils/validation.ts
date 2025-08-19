@@ -6,12 +6,21 @@ export const loginSchema = Yup.object().shape({
 });
 
 export const businessInfoSchema = Yup.object({
-  businessName: Yup.string().required("Business name is required"),
-  websiteUrl: Yup.string().url("Please enter a valid URL"),
+  businessName: Yup.string()
+    .min(2, "Business name must be at least 2 characters")
+    .max(100, "Business name must be less than 100 characters")
+    .required("Business name is required"),
+  websiteUrl: Yup.string().url("Enter a valid URL"),
   district: Yup.string().required("District is required"),
   city: Yup.string().required("City is required"),
-  postcode: Yup.string().required("Postcode is required"),
-  address: Yup.string().required("Address is required"),
+
+  postcode: Yup.string()
+    .matches(/^[0-9]{4}$/, "Postcode must be exactly 4 digits")
+    .required("Postcode is required"),
+
+  address: Yup.string()
+    .min(5, "Address must be at least 5 characters")
+    .required("Address is required"),
 });
 
 export const contactPersonSchema = Yup.object({
